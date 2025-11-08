@@ -281,7 +281,7 @@ export default function NovaLanding() {
             <Card className="bg-black/60 border-white/10">
               <CardContent className="p-4 h-[280px]">
                 <h4 className="text-white/80 mb-2">Growth of Diagnostic Scans</h4>
-                <ResponsiveContainer width="100%" height="90%">
+                <ResponsiveContainer width="100%" height={240}>
                   <LineChart data={scansOverTime}>
                     <CartesianGrid stroke="rgba(255,255,255,0.08)" />
                     <XAxis dataKey="month" stroke="#888" />
