@@ -107,30 +107,47 @@ export default function NovaLanding() {
         </section>
 
         {/* MODULES */}
-        <section id="modules" className="px-6 md:px-12 max-w-7xl mx-auto py-14">
-          <h2 className="text-2xl md:text-3xl font-semibold mb-6">Diagnostic Modules</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {modules.map((m) => (
-              <Card key={m.key} className="card-glass hover:border-cyan-300/50 transition-all hover:shadow-[0_0_40px_rgba(34,211,238,0.15)] group">
-                <CardContent className="p-5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <IconFor name={m.icon} />
-                      <h3 className="font-medium">{m.title}</h3>
-                    </div>
-                    <button className="text-xs text-white/70 underline" onClick={() => setModal(m)}>Details</button>
-                  </div>
-                  <p className="text-white/70 text-sm mt-3">Detections: {m.detections.join(", ")}</p>
-                  {m.accuracy && (
-                    <div className="mt-4">
-                      <div className="h-2 bg-white/10 rounded-full"><div className="h-2 bg-emerald-400 rounded-full" style={{ width: `${m.accuracy}%` }} /></div>
-                      <div className="text-xs text-white/60 mt-1">Accuracy {m.accuracy}%</div>
-                    </div>
-                  )}
-                  {m.improvement && (<div className="text-sm text-white/70 mt-2">Improvement Rate {m.improvement}%</div>)}
-                </CardContent>
-              </Card>
-            ))}
+        <section id="modules" className="px-6 md:px-12 max-w-7xl mx-auto py-20">
+          <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-start">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-semibold mb-6">Diagnostic Modules</h2>
+              <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {modules.map((m) => (
+                  <Card key={m.key} className="card-glass hover:border-cyan-300/50 transition-all hover:shadow-[0_0_40px_rgba(34,211,238,0.15)] group">
+                    <CardContent className="p-5">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <IconFor name={m.icon} />
+                          <h3 className="font-medium">{m.title}</h3>
+                        </div>
+                        <button className="text-xs text-white/70 underline" onClick={() => setModal(m)}>Details</button>
+                      </div>
+                      <p className="text-white/70 text-sm mt-3">Detections: {m.detections.join(", ")}</p>
+                      {m.accuracy && (
+                        <div className="mt-4">
+                          <div className="h-2 bg-white/10 rounded-full"><div className="h-2 bg-emerald-400 rounded-full" style={{ width: `${m.accuracy}%` }} /></div>
+                          <div className="text-xs text-white/60 mt-1">Accuracy {m.accuracy}%</div>
+                        </div>
+                      )}
+                      {m.improvement && (<div className="text-sm text-white/70 mt-2">Improvement Rate {m.improvement}%</div>)}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Inline AI Analysis */}
+              <div className="mt-10">
+                <h3 className="text-xl font-semibold mb-3">AI Image Analysis (Live)</h3>
+                <div className="card-glass p-4">
+                  <UploadAnalyze />
+                </div>
+              </div>
+            </div>
+            <div className="sticky top-28 hidden lg:block">
+              <div className="card-glass p-4 flex items-center justify-center">
+                <AnimatedInnerSphere size={520} />
+              </div>
+            </div>
           </div>
         </section>
 
