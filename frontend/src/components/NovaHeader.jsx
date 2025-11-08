@@ -60,10 +60,7 @@ export const NovaHeader = () => {
       <div className="h-1 bg-cyan-400/80" ref={progressRef} style={{ width: 0 }} />
       <div className="px-6 md:px-12 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollTo("home")}>
-          {/* Star logomark (SVG) */}
-          <svg width="28" height="28" viewBox="0 0 24 24" aria-label="Project Nova" role="img">
-            <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" fill="#00FFD1" />
-          </svg>
+          <img src="https://customer-assets.emergentagent.com/job_ai-diagnose-2/artifacts/ygzrm57s_WhatsApp%20Image%202025-11-08%20at%2018.08.48_50fef9c2.jpg" alt="Project Nova Logo" className="h-8 w-auto object-contain" />
           <span className="text-white font-medium text-lg tracking-tight">Project Nova</span>
         </div>
         <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
