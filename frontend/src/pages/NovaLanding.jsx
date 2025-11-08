@@ -321,7 +321,7 @@ export default function NovaLanding() {
             <Card className="bg-black/60 border-white/10">
               <CardContent className="p-4 h-[280px]">
                 <h4 className="text-white/80 mb-2">Cumulative Savings</h4>
-                <ResponsiveContainer width="100%" height="90%">
+                <ResponsiveContainer width="100%" height={240}>
                   <AreaChart data={savingsArea}>
                     <defs>
                       <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
