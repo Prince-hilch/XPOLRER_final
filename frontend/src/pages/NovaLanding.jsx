@@ -153,7 +153,7 @@ export default function NovaLanding() {
     return { x, y, z };
   };
 
-  const sphereNodes2D = nodes.map((n) => rotatePoint(n, angle + mouse.x, mouse.y));
+  const sphereNodes2D = useMemo(() => nodes.map((n) => rotatePoint(n, angle + mouse.x, mouse.y)), [nodes, angle, mouse]);
 
   const [cond, setCond] = useState(simulatorConditions[0]);
   const [dist, setDist] = useState([200]);
