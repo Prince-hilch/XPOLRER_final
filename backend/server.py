@@ -67,6 +67,122 @@ async def get_status_checks():
     return status_checks
 
 # Include the router in the main app
+
+# ============== Anthropic Vision Integration ==============
+from pydantic import BaseModel
+from typing import Optional
+import base64
+import anthropic
+
+class VisionRequest(BaseModel):
+    image_base64: str
+    analysis_type: str = "general"
+    custom_prompt: Optional[str] = None
+    extract_json: bool = True
+
+class VisionResponse(BaseModel):
+    analysis_type: str
+    raw_analysis: str
+    structured_data: Optional[dict] = None
+    model_used: str
+
+# Lazy init client using env key only on first request
+_anthropic_client = None
+
+
+def get_anthropic_client():
+    global _anthropic_client
+    if _anthropic_client is None:
+        key = os.environ.get("ANTHROPIC_API_KEY")
+        if not key:
+            raise RuntimeError("ANTHROPIC_API_KEY missing in backend .env")
+        _anthropic_client = anthropic.Anthropic(api_key=key)
+    return _anthropic_client
+
+
+def _default_prompt(kind: str) -> str:
+    if kind == "eye":
+        return (
+            "Analyze this medical eye image. Provide JSON: {condition, confidence, "
+            "observations, recommendations, urgency}. Focus on redness, cataracts, "
+            "diabetic retinopathy, vessel anomalies."
+        )
+    if kind == "derm":
+        return (
+            "Analyze this skin image for rashes, lesions, discoloration, texture. "
+            "Return JSON: {condition, confidence, observations, recommendations, urgency}."
+        )
+    if kind == "oral":
+        return (
+            "Analyze oral cavity image for cavities, gum inflammation, lesions, infections. "
+            "Return JSON: {condition, confidence, observations, recommendations, urgency}."
+        )
+    return (
+        "Provide clinical analysis of the image. Return JSON: {condition, confidence, "
+        "observations, recommendations, urgency}."
+    )
+
+
+@api_router.post("/analyze", response_model=VisionResponse)
+async def analyze_image(req: VisionRequest):
+    # validate base64
+    try:
+        base64.b64decode(req.image_base64, validate=True)
+    except Exception:
+        return VisionResponse(
+            analysis_type=req.analysis_type,
+            raw_analysis="Invalid base64 image data",
+            structured_data=None,
+            model_used=""
+        )
+
+    client = get_anthropic_client()
+
+    prompt = req.custom_prompt or _default_prompt(req.analysis_type)
+
+    msg = client.messages.create(
+        model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
+        max_tokens=1000,
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "image",
+                        "source": {
+                            "type": "base64",
+                            "media_type": "image/jpeg",
+                            "data": req.image_base64,
+                        },
+                    },
+                    {
+                        "type": "text",
+                        "text": prompt + "\nReturn strictly valid JSON only.",
+                    },
+                ],
+            }
+        ],
+    )
+
+    text = msg.content[0].text if msg.content else ""
+
+    # try parse json
+    import json, re
+    data = None
+    m = re.search(r"\{[\s\S]*\}", text)
+    if m:
+        try:
+            data = json.loads(m.group(0))
+        except Exception:
+            data = None
+
+    return VisionResponse(
+        analysis_type=req.analysis_type,
+        raw_analysis=text,
+        structured_data=data,
+        model_used=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
+    )
+
 app.include_router(api_router)
 
 app.add_middleware(
