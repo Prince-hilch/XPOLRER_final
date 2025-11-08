@@ -12,6 +12,7 @@ import { Slider } from "../components/ui/slider";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../components/ui/tabs";
 import { toast } from "sonner";
 import { modules, liveMetrics, scansOverTime, accuracyRadar, regionUsers, savingsArea, simulatorConditions } from "../mock/mock";
+import { Skeleton } from "../components/ui/skeleton";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Radar, RadarChart, PolarGrid, PolarAngleAxis, BarChart, Bar, AreaChart, Area
 } from "recharts";
