@@ -100,4 +100,58 @@
 
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
+
+user_problem_statement: "Add real AI-powered image analysis with Anthropic vision; integrate backend /api/analyze with Claude; frontend upload -> analyze -> show structured results"
+backend:
+  - task: "Claude vision /api/analyze endpoint"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: false
+        agent: "main"
+        comment: "Implemented POST /api/analyze using anthropic SDK; parses JSON from response; configured ANTHROPIC_API_KEY via Emergent universal key; restarted backend."
+  - task: "CORS + health"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Existing /api health; CORS allows all by env; functioning."
+frontend:
+  - task: "AI Image Analysis (Live) section"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/UploadAnalyze.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: false
+        agent: "main"
+        comment: "Frontend integrates with backend via REACT_APP_BACKEND_URL + /api/analyze; shows raw+JSON; mock removed for this feature."
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Backend: POST /api/analyze success & error paths"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Please test backend /api/analyze with a small valid base64 JPEG and verify VisionResponse fields; also sanity-check invalid base64 handling."
+
 #====================================================================================================
