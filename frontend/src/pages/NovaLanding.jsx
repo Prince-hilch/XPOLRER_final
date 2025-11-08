@@ -295,7 +295,7 @@ export default function NovaLanding() {
             <Card className="bg-black/60 border-white/10">
               <CardContent className="p-4 h-[280px]">
                 <h4 className="text-white/80 mb-2">Detection Accuracy by Module</h4>
-                <ResponsiveContainer width="100%" height="90%">
+                <ResponsiveContainer width="100%" height={240}>
                   <RadarChart data={accuracyRadar} outerRadius={90}>
                     <PolarGrid stroke="rgba(255,255,255,0.08)" />
                     <PolarAngleAxis dataKey="subject" tick={{ fill: "#bbb", fontSize: 12 }} />
