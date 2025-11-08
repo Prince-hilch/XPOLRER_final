@@ -130,7 +130,9 @@ export default function NovaLanding() {
     };
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!media.matches) raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   useEffect(() => {
