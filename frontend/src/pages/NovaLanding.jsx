@@ -13,14 +13,15 @@ import { toast } from "sonner";
 import { modules, liveMetrics, scansOverTime, accuracyRadar, regionUsers, savingsArea, simulatorConditions } from "../mock/mock";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, AreaChart, Area } from "recharts";
 import { HeartPulse } from "lucide-react";
-import HeroViz from "../components/HeroViz";
+import HaloSphere from "../components/HaloSphere";
 import CustomRadar from "../components/CustomRadar";
 import CameraCapture from "../components/CameraCapture";
 import UploadAnalyze from "../components/UploadAnalyze";
+import BackgroundBlobs from "../components/BackgroundBlobs";
 
 const Metric = ({ label, value, suffix = "", highlight }) => (
-  <div className={`px-4 py-3 rounded border ${highlight ? "border-cyan-300 bg-white/5" : "border-white/10"} text-white`}>
-    <div className="text-xs text-white/60">{label}</div>
+  <div className={`px-4 py-3 rounded-2xl glass ${highlight ? "border-cyan-300/50" : "border-white/10"} text-white`}>
+    <div className="text-xs text-white/70">{label}</div>
     <div className="text-2xl font-semibold">{value}{suffix}</div>
   </div>
 );
@@ -42,7 +43,6 @@ const IconFor = ({ name }) => {
 };
 
 export default function NovaLanding() {
-  // typing
   const phrases = ["Image-based diagnostics","Voice-first triage","Symptom assessment","Privacy-first AI"];
   const [typing, setTyping] = useState(phrases[0]);
   const [pi, setPi] = useState(0);
@@ -55,7 +55,6 @@ export default function NovaLanding() {
   const [cameraOpen, setCameraOpen] = useState(false);
   const [captured, setCaptured] = useState(null);
 
-  // counters
   const [counters, setCounters] = useState({ scans: 0, lives: 0, early: 0 });
   const metricRef = useRef(null);
   useEffect(() => {
@@ -78,30 +77,25 @@ export default function NovaLanding() {
   const [cost, setCost] = useState([250]);
   const [loc, setLoc] = useState("urban");
   const [insured, setInsured] = useState(true);
-  const calcSavings = () => {
-    const baseTime = wait[0]; const baseCost = cost[0]; const travel = dist[0];
-    const timeSaved = Math.max(0, baseTime - 0);
-    const moneySaved = Math.max(0, baseCost - (insured ? 20 : 40));
-    const travelSaved = travel; const outcome = Math.min(98, 60 + Math.round((travel + baseTime) / 10));
-    return { timeSaved, moneySaved, travelSaved, outcome };
-  };
+  const calcSavings = () => { const baseTime = wait[0]; const baseCost = cost[0]; const travel = dist[0]; const timeSaved = Math.max(0, baseTime - 0); const moneySaved = Math.max(0, baseCost - (insured ? 20 : 40)); const travelSaved = travel; const outcome = Math.min(98, 60 + Math.round((travel + baseTime) / 10)); return { timeSaved, moneySaved, travelSaved, outcome }; };
   const sim = calcSavings();
 
   const subscribe = (e) => { e.preventDefault(); const email = new FormData(e.currentTarget).get("email"); const valid = /[^@]+@[^.]+\..+/.test(email); if (!valid) return toast.error("Enter a valid email"); toast.success("Subscribed!"); e.currentTarget.reset(); };
 
   return (
-    <div className="bg-black text-white">
+    <div className="text-white">
+      <BackgroundBlobs />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-16 focus:left-6 focus:bg-cyan-300 focus:text-black focus:px-3 focus:py-2">Skip to content</a>
       <NovaHeader />
-      <main id="main" className="pt-20">
+      <main id="main" className="pt-28">
         {/* HERO */}
-        <section id="home" className="px-6 md:px-12 max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center py-20">
+        <section id="home" className="px-6 md:px-12 max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center py-16">
           <div>
             <h1 className="text-4xl md:text-6xl font-semibold leading-tight tracking-tight"><span className="text-white">Healthcare That </span><span className="bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">Comes to You</span></h1>
             <p className="mt-4 text-white/80 text-lg min-h-[30px]" aria-live="polite">{typing}</p>
             <div className="flex gap-3 mt-6">
-              <Button className="rounded-none bg-cyan-300 text-black hover:bg-white hover:text-black">Start Free Health Check</Button>
-              <Button variant="outline" className="rounded-none border-white/20 text-white hover:bg-white hover:text-black">See How It Works</Button>
+              <Button className="rounded-full bg-cyan-300 text-black hover:bg-white hover:text-black button-soft">Start Free Health Check</Button>
+              <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white hover:text-black button-soft">See How It Works</Button>
             </div>
             <div ref={metricRef} className="grid grid-cols-3 gap-3 mt-8">
               <Metric label="Diagnostic Scans" value={(counters.scans).toLocaleString()} suffix="+" highlight={highlightIdx===0} />
@@ -109,7 +103,9 @@ export default function NovaLanding() {
               <Metric label="Early Detections" value={counters.early} suffix="%" highlight={highlightIdx===2} />
             </div>
           </div>
-          <HeroViz />
+          <div className="flex items-center justify-center">
+            <HaloSphere size={460} />
+          </div>
         </section>
 
         {/* MODULES */}
@@ -117,19 +113,19 @@ export default function NovaLanding() {
           <h2 className="text-2xl md:text-3xl font-semibold mb-6">Diagnostic Modules</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {modules.map((m) => (
-              <Card key={m.key} className="bg-black/60 border-white/10 hover:border-cyan-300/60 transition-all hover:shadow-[0_0_40px_rgba(34,211,238,0.15)] group">
+              <Card key={m.key} className="card-glass hover:border-cyan-300/50 transition-all hover:shadow-[0_0_40px_rgba(34,211,238,0.15)] group">
                 <CardContent className="p-5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <IconFor name={m.icon} />
                       <h3 className="font-medium">{m.title}</h3>
                     </div>
-                    <button className="text-xs text-white/60 underline" onClick={() => setModal(m)}>Details</button>
+                    <button className="text-xs text-white/70 underline" onClick={() => setModal(m)}>Details</button>
                   </div>
                   <p className="text-white/70 text-sm mt-3">Detections: {m.detections.join(", ")}</p>
                   {m.accuracy && (
                     <div className="mt-4">
-                      <div className="h-2 bg-white/10"><div className="h-2 bg-emerald-400" style={{ width: `${m.accuracy}%` }} /></div>
+                      <div className="h-2 bg-white/10 rounded-full"><div className="h-2 bg-emerald-400 rounded-full" style={{ width: `${m.accuracy}%` }} /></div>
                       <div className="text-xs text-white/60 mt-1">Accuracy {m.accuracy}%</div>
                     </div>
                   )}
@@ -144,16 +140,16 @@ export default function NovaLanding() {
         <section id="impact" className="px-6 md:px-12 max-w-7xl mx-auto py-14">
           <h2 className="text-2xl md:text-3xl font-semibold">Impact Metrics</h2>
           <div className="grid lg:grid-cols-2 gap-8 mt-6">
-            <Card className="bg-black/60 border-white/10"><CardContent className="p-4 h-[280px]"><h4 className="text-white/80 mb-2">Growth of Diagnostic Scans</h4>
+            <Card className="card-glass"><CardContent className="p-4 h-[280px]"><h4 className="text-white/80 mb-2">Growth of Diagnostic Scans</h4>
               <ResponsiveContainer width="100%" height={240}><LineChart data={scansOverTime}><CartesianGrid stroke="rgba(255,255,255,0.08)" /><XAxis dataKey="month" stroke="#888" /><YAxis stroke="#888" /><Tooltip contentStyle={{ background: "#0b0b0b", border: "1px solid #333", color: "#fff" }} /><Line type="monotone" dataKey="scans" stroke="#22D3EE" strokeWidth={2} dot={false} /></LineChart></ResponsiveContainer>
             </CardContent></Card>
-            <Card className="bg-black/60 border-white/10"><CardContent className="p-4 h-[280px]"><h4 className="text-white/80 mb-2">Detection Accuracy by Module</h4>
+            <Card className="card-glass"><CardContent className="p-4 h-[280px]"><h4 className="text-white/80 mb-2">Detection Accuracy by Module</h4>
               <div className="h-[240px]"><CustomRadar data={accuracyRadar} /></div>
             </CardContent></Card>
-            <Card className="bg-black/60 border-white/10"><CardContent className="p-4 h-[280px]"><h4 className="text-white/80 mb-2">Users by Region</h4>
+            <Card className="card-glass"><CardContent className="p-4 h-[280px]"><h4 className="text-white/80 mb-2">Users by Region</h4>
               <ResponsiveContainer width="100%" height={240}><BarChart data={regionUsers}><CartesianGrid stroke="rgba(255,255,255,0.08)" /><XAxis dataKey="region" stroke="#888" /><YAxis stroke="#888" /><Tooltip contentStyle={{ background: "#0b0b0b", border: "1px solid #333", color: "#fff" }} /><Bar dataKey="users" fill="#06B6D4" /></BarChart></ResponsiveContainer>
             </CardContent></Card>
-            <Card className="bg-black/60 border-white/10"><CardContent className="p-4 h-[280px]"><h4 className="text-white/80 mb-2">Cumulative Savings</h4>
+            <Card className="card-glass"><CardContent className="p-4 h-[280px]"><h4 className="text-white/80 mb-2">Cumulative Savings</h4>
               <ResponsiveContainer width="100%" height={240}><AreaChart data={savingsArea}><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#22D3EE" stopOpacity={0.6} /><stop offset="100%" stopColor="#22D3EE" stopOpacity={0} /></linearGradient></defs><XAxis dataKey="week" stroke="#888" /><YAxis stroke="#888" /><Tooltip contentStyle={{ background: "#0b0b0b", border: "1px solid #333", color: "#fff" }} /><Area dataKey="time" stroke="#22D3EE" fill="url(#g1)" /></AreaChart></ResponsiveContainer>
             </CardContent></Card>
           </div>
@@ -169,40 +165,40 @@ export default function NovaLanding() {
         <section id="simulator" className="px-6 md:px-12 max-w-7xl mx-auto py-14">
           <h2 className="text-2xl md:text-3xl font-semibold">Impact Simulator</h2>
           <div className="grid lg:grid-cols-2 gap-8 mt-6">
-            <Card className="bg-black/60 border-white/10"><CardContent className="p-6 space-y-5">
+            <Card className="card-glass"><CardContent className="p-6 space-y-5">
                 <div><Label className="text-white/80">Condition</Label>
-                  <Select value={cond} onValueChange={setCond}><SelectTrigger className="bg-black border-white/20 text-white rounded-none mt-1"><SelectValue placeholder="Select condition" /></SelectTrigger><SelectContent className="bg-black text-white border-white/20">{simulatorConditions.map((c) => (<SelectItem key={c} value={c}>{c}</SelectItem>))}</SelectContent></Select>
+                  <Select value={cond} onValueChange={setCond}><SelectTrigger className="bg-black/30 border-white/20 text-white rounded-full mt-1"><SelectValue placeholder="Select condition" /></SelectTrigger><SelectContent className="bg-black/90 text-white border-white/20">{simulatorConditions.map((c) => (<SelectItem key={c} value={c}>{c}</SelectItem>))}</SelectContent></Select>
                 </div>
                 <div><Label className="text-white/80">Distance to specialist: {dist[0]} km</Label><Slider value={dist} onValueChange={setDist} max={500} step={5} className="mt-2" /></div>
                 <div><Label className="text-white/80">Wait time: {wait[0]} days</Label><Slider value={wait} onValueChange={setWait} max={90} step={1} className="mt-2" /></div>
                 <div><Label className="text-white/80">Estimated cost: ${cost[0]}</Label><Slider value={cost} onValueChange={setCost} max={5000} step={50} className="mt-2" /></div>
                 <div className="grid grid-cols-2 gap-4">
-                  <div><Label className="text-white/80">Location</Label><Tabs value={loc} onValueChange={setLoc} className="mt-2"><TabsList className="bg-black border border-white/20 rounded-none"><TabsTrigger value="urban">Urban</TabsTrigger><TabsTrigger value="rural">Rural</TabsTrigger><TabsTrigger value="remote">Remote</TabsTrigger></TabsList></Tabs></div>
+                  <div><Label className="text-white/80">Location</Label><Tabs value={loc} onValueChange={setLoc} className="mt-2"><TabsList className="bg-black/30 border border-white/20 rounded-full"><TabsTrigger value="urban">Urban</TabsTrigger><TabsTrigger value="rural">Rural</TabsTrigger><TabsTrigger value="remote">Remote</TabsTrigger></TabsList></Tabs></div>
                   <div className="flex items-end gap-2"><input id="insured" type="checkbox" checked={insured} onChange={(e)=>setInsured(e.target.checked)} className="h-4 w-4" /><Label htmlFor="insured" className="text-white/80">Insured</Label></div>
                 </div>
             </CardContent></Card>
-            <Card className="bg-black/60 border-white/10"><CardContent className="p-6 grid gap-4">
+            <Card className="card-glass"><CardContent className="p-6 grid gap-4">
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 border border-white/10"><div className="text-white/60 text-sm mb-1">With Nova</div><div className="text-3xl font-semibold">Instant</div><div className="text-white/70 mt-1">Diagnosis time</div></div>
-                  <div className="p-4 border border-white/10"><div className="text-white/60 text-sm mb-1">Without Nova</div><div className="text-3xl font-semibold">{wait[0]} days</div><div className="text-white/70 mt-1">Diagnosis time</div></div>
-                  <div className="p-4 border border-white/10"><div className="text-white/60 text-sm mb-1">Cost</div><div className="text-3xl font-semibold">${insured ? 20 : 40}</div><div className="text-white/70 mt-1">With Nova</div></div>
-                  <div className="p-4 border border-white/10"><div className="text-white/60 text-sm mb-1">Cost</div><div className="text-3xl font-semibold">${cost[0]}</div><div className="text-white/70 mt-1">Without Nova</div></div>
+                  <div className="p-4 border border-white/10 rounded-2xl"><div className="text-white/60 text-sm mb-1">With Nova</div><div className="text-3xl font-semibold">Instant</div><div className="text-white/70 mt-1">Diagnosis time</div></div>
+                  <div className="p-4 border border-white/10 rounded-2xl"><div className="text-white/60 text-sm mb-1">Without Nova</div><div className="text-3xl font-semibold">{wait[0]} days</div><div className="text-white/70 mt-1">Diagnosis time</div></div>
+                  <div className="p-4 border border-white/10 rounded-2xl"><div className="text-white/60 text-sm mb-1">Cost</div><div className="text-3xl font-semibold">${insured ? 20 : 40}</div><div className="text-white/70 mt-1">With Nova</div></div>
+                  <div className="p-4 border border-white/10 rounded-2xl"><div className="text-white/60 text-sm mb-1">Cost</div><div className="text-3xl font-semibold">${cost[0]}</div><div className="text-white/70 mt-1">Without Nova</div></div>
                 </div>
                 <div className="grid grid-cols-3 gap-3 mt-2"><div className="text-center"><div className="text-2xl font-semibold text-emerald-300">{sim.timeSaved}d</div><div className="text-white/60 text-xs">Time saved</div></div><div className="text-center"><div className="text-2xl font-semibold text-cyan-300">${sim.moneySaved}</div><div className="text-white/60 text-xs">Money saved</div></div><div className="text-center"><div className="text-2xl font-semibold text-orange-300">{sim.travelSaved}km</div><div className="text-white/60 text-xs">Travel avoided</div></div></div>
-                <div className="p-4 border border-white/10"><div className="text-white/60 text-sm">Health outcome improvement</div><div className="mt-2 h-3 bg-white/10"><div className="h-3 bg-emerald-400" style={{ width: `${sim.outcome}%` }} /></div><div className="text-white/70 text-sm mt-1">{sim.outcome}% projected improvement</div></div>
+                <div className="p-4 border border-white/10 rounded-2xl"><div className="text-white/60 text-sm">Health outcome improvement</div><div className="mt-2 h-3 bg-white/10 rounded-full"><div className="h-3 bg-emerald-400 rounded-full" style={{ width: `${sim.outcome}%` }} /></div><div className="text-white/70 text-sm mt-1">{sim.outcome}% projected improvement</div></div>
             </CardContent></Card>
           </div>
         </section>
 
         {/* NEWSLETTER */}
         <section id="newsletter" className="px-6 md:px-12 max-w-7xl mx-auto py-14">
-          <Card className="bg-black/60 border-white/10"><CardContent className="p-6">
+          <Card className="card-glass"><CardContent className="p-6">
               <h3 className="text-xl font-semibold">Get Research & Updates</h3>
               <form className="mt-4 grid md:grid-cols-2 gap-4 items-end" onSubmit={subscribe}>
                 <div>
                   <Label htmlFor="email" className="text-white/80">Email</Label>
-                  <Input id="email" name="email" type="email" required className="bg-black border-white/20 text-white rounded-none mt-1" placeholder="you@domain.com" />
-                  <div className="flex gap-4 mt-3">
+                  <Input id="email" name="email" type="email" required className="bg-black/30 border-white/20 text-white rounded-full mt-1" placeholder="you@domain.com" />
+                  <div className="flex flex-wrap gap-4 mt-3">
                     <label className="flex items-center gap-2 text-white/70 text-sm"><input type="checkbox" name="tips" /> Health tips</label>
                     <label className="flex items-center gap-2 text-white/70 text-sm"><input type="checkbox" name="research" /> Research updates</label>
                     <label className="flex items-center gap-2 text-white/70 text-sm"><input type="checkbox" name="cases" /> Case studies</label>
@@ -210,8 +206,8 @@ export default function NovaLanding() {
                   </div>
                 </div>
                 <div className="flex gap-3 md:justify-end">
-                  <Button className="rounded-none bg-cyan-300 text-black hover:bg-white hover:text-black">Subscribe</Button>
-                  <Button variant="outline" className="rounded-none border-white/20 text-white hover:bg-white hover:text-black">Privacy</Button>
+                  <Button className="rounded-full bg-cyan-300 text-black hover:bg-white hover:text-black button-soft">Subscribe</Button>
+                  <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white hover:text-black button-soft">Privacy</Button>
                 </div>
               </form>
           </CardContent></Card>
@@ -220,9 +216,8 @@ export default function NovaLanding() {
         <NovaFooter />
       </main>
 
-      {/* Module modal */}
       <Dialog open={!!modal} onOpenChange={(o) => !o && setModal(null)}>
-        <DialogContent className="bg-black text-white border-white/10 sm:max-w-[620px]">
+        <DialogContent className="bg-black/80 text-white border-white/10 sm:max-w-[620px] rounded-2xl backdrop-blur-xl">
           {modal && (
             <>
               <DialogHeader>
@@ -231,22 +226,22 @@ export default function NovaLanding() {
               </DialogHeader>
               <div className="grid gap-3">
                 <div className="text-white/80 text-sm">Detections: {modal.detections.join(", ")}</div>
-                {modal.accuracy && (<div><div className="h-2 bg-white/10"><div className="h-2 bg-emerald-400" style={{ width: `${modal.accuracy}%` }} /></div><div className="text-xs text-white/60 mt-1">Accuracy {modal.accuracy}%</div></div>)}
-                <div className="p-3 bg-white/5 border border-white/10">Sample: {modal.sample}</div>
+                {modal.accuracy && (<div><div className="h-2 bg-white/10 rounded-full"><div className="h-2 bg-emerald-400 rounded-full" style={{ width: `${modal.accuracy}%` }} /></div><div className="text-xs text-white/60 mt-1">Accuracy {modal.accuracy}%</div></div>)}
+                <div className="p-3 bg-white/5 border border-white/10 rounded-2xl">Sample: {modal.sample}</div>
                 <div className="grid md:grid-cols-3 gap-3">
                   <div className="md:col-span-2 flex gap-3">
                     <label className="relative inline-flex items-center">
                       <input type="file" accept="image/*" className="hidden" onChange={(e)=>setCaptured(URL.createObjectURL(e.target.files[0]))} />
-                      <Button className="rounded-none bg-cyan-300 text-black hover:bg-white hover:text-black">Upload Sample</Button>
+                      <Button className="rounded-full bg-cyan-300 text-black hover:bg-white hover:text-black button-soft">Upload Sample</Button>
                     </label>
-                    <Button variant="outline" className="rounded-none border-white/20 text-white hover:bg-white hover:text-black" onClick={()=>setCameraOpen(true)}>Use Camera</Button>
+                    <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white hover:text-black button-soft" onClick={()=>setCameraOpen(true)}>Use Camera</Button>
                   </div>
-                  <Button variant="outline" className="rounded-none border-white/20 text-white hover:bg-white hover:text-black">See Timeline</Button>
+                  <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white hover:text-black button-soft">See Timeline</Button>
                 </div>
                 {captured && (
-                  <div className="mt-2 border border-white/10 p-2">
+                  <div className="mt-2 border border-white/10 p-2 rounded-2xl">
                     <div className="text-white/60 text-sm mb-1">Captured Preview</div>
-                    <img src={captured} alt="Captured preview" className="max-h-64 object-contain w-full" />
+                    <img src={captured} alt="Captured preview" className="max-h-64 object-contain w-full rounded-xl" />
                   </div>
                 )}
               </div>

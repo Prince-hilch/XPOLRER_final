@@ -7,6 +7,7 @@ const links = [
   { id: "home", label: "Home" },
   { id: "modules", label: "Modules" },
   { id: "impact", label: "Impact" },
+  { id: "ai-analysis", label: "AI Analysis" },
   { id: "simulator", label: "Simulator" },
   { id: "newsletter", label: "Updates" }
 ];
@@ -28,71 +29,51 @@ export const NovaHeader = () => {
     };
     const obs = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
+        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
       },
       { threshold: 0.6 }
     );
-    links.forEach((l) => {
-      const el = document.getElementById(l.id);
-      if (el) obs.observe(el);
-    });
+    links.forEach((l) => { const el = document.getElementById(l.id); if (el) obs.observe(el); });
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      obs.disconnect();
-    };
+    return () => { window.removeEventListener("scroll", onScroll); obs.disconnect(); };
   }, []);
 
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const scrollTo = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-300 ${
-        hidden ? "-translate-y-full" : "translate-y-0"
-      } bg-black/70 backdrop-blur-xl border-b border-white/10`}
-      aria-label="Primary Navigation"
-    >
-      <div className="h-1 bg-cyan-400/80" ref={progressRef} style={{ width: 0 }} />
-      <div className="px-6 md:px-12 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollTo("home")}>
-          <img src="https://customer-assets.emergentagent.com/job_ai-diagnose-2/artifacts/ygzrm57s_WhatsApp%20Image%202025-11-08%20at%2018.08.48_50fef9c2.jpg" alt="Project Nova Logo" className="h-8 w-auto object-contain" />
-          <span className="text-white font-medium text-lg tracking-tight">Project Nova</span>
-        </div>
-        <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
-          {links.map((l) => (
-            <button
-              key={l.id}
-              onClick={() => scrollTo(l.id)}
-              className={`text-sm focus:outline-none focus-visible:ring-2 ring-cyan-400/80 px-2 py-1 transition-colors ${
-                active === l.id ? "text-cyan-300" : "text-white/70 hover:text-white"
-              }`}
-            >
-              {l.label}
-            </button>
-          ))}
-          <Button className="rounded-none bg-cyan-300 text-black hover:bg-white hover:text-black">Start Free Check</Button>
-        </nav>
-        <div className="md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
-              <button aria-label="Open menu" className="p-2 text-white/90"><Menu /></button>
-            </SheetTrigger>
-            <SheetContent side="right" className="bg-black text-white border-white/10">
-              <div className="mt-8 flex flex-col gap-4">
-                {links.map((l) => (
-                  <button key={l.id} onClick={() => scrollTo(l.id)} className="text-left py-2 text-white/80 hover:text-white">
-                    {l.label}
-                  </button>
-                ))}
-                <Button className="rounded-none bg-cyan-300 text-black hover:bg-white hover:text-black">Start Free Check</Button>
-              </div>
-            </SheetContent>
-          </Sheet>
+    <header className={`fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[94%] md:w-[92%] transition-transform duration-300 ${hidden ? "-translate-y-full" : "translate-y-0"}`} aria-label="Primary Navigation">
+      <div className="glass rounded-2xl border-white/10 bg-black/40 backdrop-blur-xl">
+        <div className="h-1 bg-gradient-to-r from-cyan-400/70 to-emerald-400/70 rounded-t-2xl" ref={progressRef} style={{ width: 0 }} />
+        <div className="px-4 md:px-8 h-14 flex items-center justify-between">
+          <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollTo("home")}> 
+            <img src="https://customer-assets.emergentagent.com/job_ai-diagnose-2/artifacts/c0gul0lz_image_2025-11-09_005122754.png" alt="Project Nova Logo" className="h-8 w-auto object-contain rounded" />
+            <span className="text-white font-medium text-base tracking-tight">Project Nova</span>
+          </div>
+          <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
+            {links.map((l) => (
+              <button key={l.id} onClick={() => scrollTo(l.id)} className={`text-sm px-3 py-1.5 rounded-full transition-colors ${active===l.id?"bg-white/10 text-white":"text-white/70 hover:text-white"}`}>
+                {l.label}
+              </button>
+            ))}
+            <Button className="rounded-full bg-cyan-300 text-black hover:bg-white hover:text-black button-soft">Start Free Check</Button>
+          </nav>
+          <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <button aria-label="Open menu" className="p-2 text-white/90"><Menu /></button>
+              </SheetTrigger>
+              <SheetContent side="right" className="bg-black/80 text-white border-white/10">
+                <div className="mt-8 flex flex-col gap-4">
+                  {links.map((l) => (
+                    <button key={l.id} onClick={() => scrollTo(l.id)} className="text-left py-2 text-white/80 hover:text-white">
+                      {l.label}
+                    </button>
+                  ))}
+                  <Button className="rounded-full bg-cyan-300 text-black hover:bg-white hover:text-black">Start Free Check</Button>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </header>
