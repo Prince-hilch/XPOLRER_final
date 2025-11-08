@@ -64,6 +64,10 @@ export default function NovaLanding() {
   const [typing, setTyping] = useState(phrases[0]);
   const [pi, setPi] = useState(0);
   const [highlightIdx, setHighlightIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setHighlightIdx((i) => (i + 1) % 3), 3000);
+    return () => clearInterval(t);
+  }, []);
   const [modal, setModal] = useState(null);
   const sphereRef = useRef(null);
   const [angle, setAngle] = useState(0);
