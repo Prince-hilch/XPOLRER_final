@@ -103,9 +103,7 @@ export default function NovaLanding() {
               <Metric label="Early Detections" value={counters.early} suffix="%" highlight={highlightIdx===2} />
             </div>
           </div>
-          <div className="flex items-center justify-center">
-            <AnimatedInnerSphere size={460} />
-          </div>
+          <div className="hidden md:block" />
         </section>
 
         {/* MODULES */}
