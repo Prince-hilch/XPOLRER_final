@@ -342,20 +342,22 @@ export default function NovaLanding() {
             <Card className="bg-black/60 border-white/10">
               <CardContent className="p-4 h-[280px]">
                 <h4 className="text-white/80 mb-2">Cumulative Savings</h4>
-                <ResponsiveContainer width="100%" height={240}>
-                  <AreaChart data={savingsArea}>
-                    <defs>
-                      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#22D3EE" stopOpacity={0.6} />
-                        <stop offset="100%" stopColor="#22D3EE" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <XAxis dataKey="week" stroke="#888" />
-                    <YAxis stroke="#888" />
-                    <Tooltip contentStyle={{ background: "#0b0b0b", border: "1px solid #333", color: "#fff" }} />
-                    <Area dataKey="time" stroke="#22D3EE" fill="url(#g1)" />
-                  </AreaChart>
-                </ResponsiveContainer>
+                <ChartBoundary>
+                  <ResponsiveContainer width="100%" height={240}>
+                    <AreaChart data={savingsArea}>
+                      <defs>
+                        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#22D3EE" stopOpacity={0.6} />
+                          <stop offset="100%" stopColor="#22D3EE" stopOpacity={0} />
+                        </linearGradient>
+                      </defs>
+                      <XAxis dataKey="week" stroke="#888" />
+                      <YAxis stroke="#888" />
+                      <Tooltip contentStyle={{ background: "#0b0b0b", border: "1px solid #333", color: "#fff" }} />
+                      <Area dataKey="time" stroke="#22D3EE" fill="url(#g1)" />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </ChartBoundary>
               </CardContent>
             </Card>
           </div>
