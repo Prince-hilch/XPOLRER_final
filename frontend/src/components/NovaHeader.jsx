@@ -2,12 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { Menu } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const links = [
   { id: "home", label: "Home" },
   { id: "modules", label: "Modules" },
   { id: "impact", label: "Impact" },
-  { id: "ai-analysis", label: "AI Analysis" },
   { id: "simulator", label: "Simulator" },
   { id: "newsletter", label: "Updates" }
 ];
@@ -17,6 +17,7 @@ export const NovaHeader = () => {
   const [active, setActive] = useState("home");
   const lastY = useRef(0);
   const progressRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => {
@@ -28,9 +29,7 @@ export const NovaHeader = () => {
       if (progressRef.current) progressRef.current.style.width = `${p}%`;
     };
     const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
-      },
+      (entries) => { entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }); },
       { threshold: 0.6 }
     );
     links.forEach((l) => { const el = document.getElementById(l.id); if (el) obs.observe(el); });
@@ -55,7 +54,8 @@ export const NovaHeader = () => {
                 {l.label}
               </button>
             ))}
-            <Button className="rounded-full bg-cyan-300 text-black hover:bg-white hover:text-black button-soft">Start Free Check</Button>
+            <button onClick={()=>navigate("/about")} className="text-sm px-3 py-1.5 rounded-full text-white/80 hover:text-white">About</button>
+            <Button className="rounded-full bg-cyan-300 text-black hover:bg-white hover:text-black">Start Free Check</Button>
           </nav>
           <div className="md:hidden">
             <Sheet>
@@ -69,6 +69,7 @@ export const NovaHeader = () => {
                       {l.label}
                     </button>
                   ))}
+                  <button onClick={()=>navigate("/about")} className="text-left py-2 text-white/80 hover:text-white">About</button>
                   <Button className="rounded-full bg-cyan-300 text-black hover:bg-white hover:text-black">Start Free Check</Button>
                 </div>
               </SheetContent>
