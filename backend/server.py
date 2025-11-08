@@ -167,7 +167,8 @@ async def analyze_image(req: VisionRequest):
     text = msg.content[0].text if msg.content else ""
 
     # try parse json
-    import json, re
+    import json
+    import re
     data = None
     m = re.search(r"\{[\s\S]*\}", text)
     if m:
