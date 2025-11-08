@@ -136,53 +136,68 @@ async def analyze_image(req: VisionRequest):
             model_used=""
         )
 
-    client = get_anthropic_client()
+    try:
+        client = get_anthropic_client()
+        prompt = req.custom_prompt or _default_prompt(req.analysis_type)
 
-    prompt = req.custom_prompt or _default_prompt(req.analysis_type)
-
-    msg = client.messages.create(
-        model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
-        max_tokens=1000,
-        messages=[
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "type": "image",
-                        "source": {
-                            "type": "base64",
-                            "media_type": "image/jpeg",
-                            "data": req.image_base64,
+        msg = client.messages.create(
+            model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
+            max_tokens=1000,
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "image",
+                            "source": {
+                                "type": "base64",
+                                "media_type": "image/jpeg",
+                                "data": req.image_base64,
+                            },
                         },
-                    },
-                    {
-                        "type": "text",
-                        "text": prompt + "\nReturn strictly valid JSON only.",
-                    },
-                ],
-            }
-        ],
-    )
+                        {
+                            "type": "text",
+                            "text": prompt + "\nReturn strictly valid JSON only.",
+                        },
+                    ],
+                }
+            ],
+        )
 
-    text = msg.content[0].text if msg.content else ""
+        text = msg.content[0].text if msg.content else ""
 
-    # try parse json
-    import json
-    import re
-    data = None
-    m = re.search(r"\{[\s\S]*\}", text)
-    if m:
-        try:
-            data = json.loads(m.group(0))
-        except Exception:
-            data = None
+        # try parse json
+        import json
+        import re
+        data = None
+        m = re.search(r"\{[\s\S]*\}", text)
+        if m:
+            try:
+                data = json.loads(m.group(0))
+            except Exception:
+                data = None
 
-    return VisionResponse(
-        analysis_type=req.analysis_type,
-        raw_analysis=text,
-        structured_data=data,
-        model_used=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
-    )
+        return VisionResponse(
+            analysis_type=req.analysis_type,
+            raw_analysis=text,
+            structured_data=data,
+            model_used=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
+        )
+    
+    except anthropic.AuthenticationError:
+        return VisionResponse(
+            analysis_type=req.analysis_type,
+            raw_analysis="Authentication error: Invalid API key",
+            structured_data=None,
+            model_used=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514")
+        )
+    except Exception as e:
+        return VisionResponse(
+            analysis_type=req.analysis_type,
+            raw_analysis=f"Error processing image: {str(e)}",
+            structured_data=None,
+            model_used=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514")
+        )
 
 app.include_router(api_router)
 
