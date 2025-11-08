@@ -18,6 +18,14 @@ import {
 } from "recharts";
 import { ShieldCheck, Timer, UploadCloud, HeartPulse, Brain, Activity } from "lucide-react";
 
+// Error boundary for charts to avoid runtime overlay on library issues
+class ChartBoundary extends React.Component {
+  constructor(props){ super(props); this.state = { hasError: false }; }
+  static getDerivedStateFromError(){ return { hasError: true }; }
+  componentDidCatch(err){ console.warn("Chart error caught:", err); }
+  render(){ return this.state.hasError ? (<div className="h-[240px] grid place-items-center text-white/60 text-sm border border-white/10">Chart unavailable</div>) : this.props.children; }
+}
+
 // 3D Sphere util - generate nodes on sphere
 const makeNodes = (count = 24, radius = 180) => {
   return Array.from({ length: count }, (_, i) => {
