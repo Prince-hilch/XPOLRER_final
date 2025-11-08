@@ -307,7 +307,7 @@ export default function NovaLanding() {
             <Card className="bg-black/60 border-white/10">
               <CardContent className="p-4 h-[280px]">
                 <h4 className="text-white/80 mb-2">Users by Region</h4>
-                <ResponsiveContainer width="100%" height="90%">
+                <ResponsiveContainer width="100%" height={240}>
                   <BarChart data={regionUsers}>
                     <CartesianGrid stroke="rgba(255,255,255,0.08)" />
                     <XAxis dataKey="region" stroke="#888" />
