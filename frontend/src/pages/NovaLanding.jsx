@@ -170,11 +170,7 @@ export default function NovaLanding() {
           </div>
         </section>
 
-        {/* LIVE AI ANALYSIS */}
-        <section id="ai-analysis" className="px-6 md:px-12 max-w-7xl mx-auto py-14">
-          <h2 className="text-2xl md:text-3xl font-semibold mb-6">AI Image Analysis (Live)</h2>
-          <UploadAnalyze />
-        </section>
+        
 
         {/* SIMULATOR */}
         <section id="simulator" className="px-6 md:px-12 max-w-7xl mx-auto py-14">
