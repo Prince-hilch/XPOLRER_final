@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState, memo } from "react";
 import { NovaHeader } from "../components/NovaHeader";
 import { NovaFooter } from "../components/NovaFooter";
 import { Button } from "../components/ui/button";
